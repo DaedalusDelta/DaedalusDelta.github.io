@@ -16,6 +16,7 @@ description: Writing by Ray Muxin Liu on robotics, embodied AI, mathematical thi
         <a href="#featured-writing">Featured Writing</a>
         <a href="#dextrah-post">DextrAH</a>
         <a href="#rmp-post">RMP</a>
+        <a href="#robot-policy-diagrams">Robot Policy Diagrams</a>
         <a href="#reading-map">Reading Map</a>
         <a href="#more-writing">More Writing</a>
       </nav>
@@ -72,6 +73,30 @@ description: Writing by Ray Muxin Liu on robotics, embodied AI, mathematical thi
           {% endfor %}
         {% endfor %}
       </div>
+    </section>
+
+    <section id="robot-policy-diagrams" class="blog-secondary">
+      <div class="blog-section-head">
+        <p class="blog-kicker">Interactive library</p>
+      </div>
+      <article class="blog-card">
+        <a href="{{ '/blog/robot-policy-diagrams/' | relative_url }}" style="display:flex;align-items:center;flex-wrap:wrap;gap:1rem;padding:1rem">
+          <svg viewBox="0 0 340 124" aria-hidden="true" style="width:100%;max-width:340px;height:auto;flex:1 1 250px">
+            <rect width="340" height="124" rx="12" fill="#f2f6fb"/>
+            <g fill="#4378d2"><rect x="21" y="54" width="14" height="14" rx="3"/><rect x="39" y="54" width="14" height="14" rx="3"/></g>
+            <rect x="57" y="54" width="14" height="14" rx="3" fill="#9053c5"/>
+            <rect x="111" y="35" width="94" height="52" rx="9" fill="#dceafa"/>
+            <text x="158" y="66" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#172c46">Policy</text>
+            <path d="M78 61H103m-7 -5 7 5 -7 5M213 61H238m-7 -5 7 5 -7 5" fill="none" stroke="#172c46" stroke-width="2"/>
+            <path d="M248 43C273 19 289 68 320 41M248 61C273 37 289 86 320 59M248 79C273 55 289 104 320 77" stroke="#008574" fill="none" stroke-width="3"/>
+          </svg>
+          <div class="card-content" style="flex:2 1 260px">
+            <h2 class="card-title">Robot Policy Diagram Library</h2>
+            <p>Follow the path from camera images to robot actions. Compare π₀, π₀-FAST, π₀.₅ and Ora in one view.</p>
+            <strong>Explore diagrams →</strong>
+          </div>
+        </a>
+      </article>
     </section>
 
     <section id="reading-map" class="blog-secondary">
