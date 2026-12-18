@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot Policy Diagram Library | The Labyrinth</title><meta name="description" content="Explore interactive diagrams of π₀, π₀-FAST, π₀.₅ and Ora. Compare how robot policies turn observations into actions.">
+<style>
+*{box-sizing:border-box}body{font:16px Arial,sans-serif;color:#162943;max-width:1540px;margin:auto;padding:22px;background:white}nav,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0}nav{position:sticky;top:0;background:white;z-index:2}button{font:inherit;border:1px solid #ccdae8;border-radius:8px;background:white;color:inherit;padding:10px 16px;cursor:pointer}button:hover{background:#eef5fb}nav button[aria-pressed=true]{background:#193450;color:white}button:focus-visible{outline:3px solid #417ed6}#play{margin-left:auto}svg{display:block;width:100%}.row{background:white;padding:0;width:100%;border:none;border-top:1px solid #d6e0eb;border-radius:0;text-align:left;display:block}.row:hover{background:#fafdff}.extra{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}.extra>div{overflow:hidden}.expanded{grid-template-rows:1fr}.hint{fill:#39628c}.print .hint,.print nav,.print footer{display:none}footer,a{color:#526881;font-size:14px;line-height:1.6}footer{border-top:1px solid #ccd9e6}main{overflow:auto}article{min-width:1070px}.run .emit{animation:appear .12s ease both;animation-delay:var(--d)}.run .trace{animation:draw 1.2s ease both;animation-delay:var(--d);stroke-dasharray:1;stroke-dashoffset:1}.run .patch{animation:fly .85s ease both;animation-delay:var(--d)}@keyframes fly{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}to{opacity:1;transform:translate(0,0)}}@keyframes appear{from{opacity:0;}to{opacity:1;}}@keyframes draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:700px){body{padding:8px}button{font-size:13px;padding:8px}nav{gap:4px}}
+.dim{opacity:0;;transition:opacity .45s,transform .45s}.on .dim{opacity:1;transform:none}.row{cursor:default}.row:focus-visible{outline-offset:-3px}.row{position:relative;overflow:hidden}.frame{position:relative;padding-top:10%;transition:padding-top .6s cubic-bezier(.4,0,.2,1)}.on .frame{padding-top:30%}.frame svg{position:absolute;top:0;opacity:1;transition:opacity .15s .42s}.frame svg:last-child,.on .frame svg:first-child{opacity:0;transition:opacity .13s}.on .frame svg:last-child{opacity:1;transition:opacity .18s .43s}.row:hover{background:#fbfdff}.frame{padding-top:12.5%}.on .frame{padding-top:43.75%}.row .num{opacity:0;transition:opacity .45s}.detailed .num{opacity:1}.run .tile{animation:tile 1.2s ease-in-out both;animation-delay:var(--delay)}@keyframes tile{0%{opacity:0;transform:translate(var(--x),var(--y))}15%{opacity:1;transform:translate(var(--x),var(--y))}75%{opacity:.9}100%{opacity:0;transform:translate(0,0)}}.cycle{stroke-dasharray:9 5}.run .cycle{animation:circulate 1.4s linear 1.5s 3;stroke-dasharray:9 5}@keyframes circulate{to{stroke-dashoffset:-126}}.row.on .short,.row:not(.on) .long{display:none}.on.ora .frame{padding-top:50%}.run .emit{animation-name:fade}@keyframes fade{from{opacity:0}to{opacity:1}}.cycle{stroke-dasharray:9 5}.run .trace{animation:fade .25s ease var(--d) both;stroke-dasharray:none;stroke-dashoffset:0}.run .frame svg:last-child .cycle{animation-delay:3.45s;animation-iteration-count:2}.run .cacheFill .emit{animation-duration:.45s}.on.flow .frame{padding-top:55%}.flow.detailed .normflash{stroke-width:1.5}.on.ora .frame{padding-top:60%}.row.on .frame{padding-top:50%}.row.flow.on .frame{padding-top:62.5%}.row.ora.on .frame{padding-top:80%}.metrics{display:none;background:#f5f8fb;border-radius:12px;margin:18px 12px 12px;padding:16px 0}.detailed .metrics{display:grid;grid-template-columns:1.14fr 1fr 1.04fr 1fr 1.05fr}.metrics div{padding:0 14px;border-left:1px solid #dce4ed;font-size:clamp(13px,1vw,15px);line-height:1.55}.metrics div:first-child{border:none}.metrics strong,.metrics span{display:block}.metrics strong{margin-bottom:5px;color:#203550}.metrics span{color:#405774}.metrics div:last-child strong{color:#007664}.inspect{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:2}.inspect:hover,.inspect:focus{stroke:#3976be;fill:#3976be0a;outline:none}.tip{position:fixed;z-index:20;max-width:305px;padding:16px 34px 16px 17px;border:1px solid #afc4d9;background:white;box-shadow:0 6px 26px #18335428;border-radius:12px;line-height:1.6;font-size:15px}.tip button{position:absolute;right:4px;top:3px;padding:2px 6px;border:none}.tip span,.tip strong{display:block}.tip strong{color:#006f64}nav small{color:#435975;margin-left:12px}header{border-bottom:1px solid #dce5ec;padding:8px 0 20px}header a{text-decoration:none;color:#346284;font-weight:bold}h1{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.04em;margin:22px 0 8px}header p{margin:0 0 18px;color:#50647d;line-height:1.5}.pick,#chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pick input{font:inherit;padding:10px 12px;border:1px solid #ccd9e9;border-radius:9px;max-width:100%}.pick button[aria-pressed=true]{background:#e2f5ef;color:#005e52;border-color:#77bfae}.pick button[aria-pressed=true]:before{content:'✓ ';font-size:13px}button[hidden],.row[hidden],main[hidden]{display:none!important}#summary{color:#536985;font-size:14px;margin-top:12px}#art>svg:first-child{margin-top:-43px}main{border-top:1px solid #e3ebf2}nav small{color:#49667a}#none{padding:38px;text-align:center}#play{margin-left:auto}@media(max-width:750px){#art>svg:first-child{margin-top:-35px}nav small{display:none}header{padding:8px}nav{padding:10px 4px}.pick input{width:100%}body{padding:8px}} </style>
+<header><a href="/blog/">← The Labyrinth</a><h1>Robot Policy Diagram Library</h1>
+<p>Compare how robot policies turn observations into actions. Select one or more models to explore.</p>
+<div class="pick"><input type="search" id="find" aria-label="Search models" placeholder="Search models"><div id="chips"></div><button id="all">All models</button><button id="clear">Clear</button></div>
+<div id="summary" aria-live="polite"></div></header>
+<nav><button>Overview</button><button>Expanded</button><button>Detailed</button><button id="play">↻ Replay</button><small>Select a block for specs</small></nav><aside class="tip" hidden></aside>
+<div id="none" hidden>Select a model to show its diagram.</div><main><article id="art"></article></main>
+<footer>The arm illustrates joint angle θ and gripper opening w. The flow timestep tracks refinement of the entire chunk. Control rates are deployment examples, not model inference benchmarks. Chunk dimensions use model defaults. Ora camera sizes are ABC examples. Other sizes require a matching server configuration or an episode within the visual token budget. Refinement passes are illustrative. Token runs and timestep markers are abbreviated. Prompt budgets include formatting and may include state. Shapes use openpi defaults with padded action channels. π₀.₅ follows the released openpi action sampler. Ora shows one possible turn sequence. Camera patches are merged into visual tokens. Optional robot state is binned and encoded as text. In routed TensorRT-LLM inference, full attention keeps text turns and drops action turns. Recurrent layers keep updating their state. FSQ = finite scalar quantization. Ora backbone figures use the Qwen base configuration. The action decoder uses the frozen FSQ checkpoint.<br>
+<a href="https://arxiv.org/abs/2410.24164">π₀</a> · <a href="https://arxiv.org/abs/2504.16054">π₀.₅</a> · <a href="https://arxiv.org/abs/2501.09747">FAST</a> · <a href="https://github.com/Physical-Intelligence/openpi/tree/main/src/openpi/models">openpi</a> · <a href="https://github.com/amazon-far/Ora">Ora</a> · <a href="https://huggingface.co/Amazon-FAR/Ora-FP8">Ora checkpoint</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/config.json">Qwen base config</a> · <a href="https://github.com/amazon-far/Ora/blob/main/ora/models/tokenizers/fsq_action.py">FSQ implementation</a> <a href="https://github.com/amazon-far/Ora/blob/main/ora/inference/streaming/trt_backend.py">Observation inputs</a> <a href="https://github.com/amazon-far/Ora/blob/main/ora/inference/trtllm/turn_protocol.py">Turn routing</a> <a href="https://github.com/amazon-far/Ora/blob/main/ora/models/qwen3_5/eviction.py">Context retention</a> <a href="https://github.com/amazon-far/Ora/blob/main/ora/inference/trtllm/graph_runner.py">Turn retention</a> <a href="https://github.com/amazon-far/Ora/blob/main/ora/inference/trtllm/_runtime.py">Recurrent memory</a> <a href="https://github.com/amazon-far/Ora/blob/main/scripts/serve_qwen35_trt_streaming.py">ABC camera settings</a> <a href="https://github.com/amazon-far/Ora/blob/main/ora/inference/streaming/server.py">Camera limits</a></footer>
+<script>
+const B='#4378d2',P='#9053c5',G='#008574',O='#cc740f',S='#536985',D='#172c46',L='#dce7f3',F='#f1f6fc',W='#fff',art=document.querySelector('#art')
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const t=(x,y,s,z=16,c=S,b=400,h='middle')=>`<text x="${x}" y="${y}" text-anchor="${h}" font-size="${z}" fill="${c}" font-weight="${b}">${s}</text>`
+const left=(x,y,s,z=16,c=D,b=600)=>t(x,y,s,z,c,b,'start')
+const box=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`
+const path=(d,c=S,w=1.6,delay=-1)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${delay<0?'':'class="trace" pathLength="1" style="--d:'+delay+'s"'}/>`
+const arrow=(x,X,y,c=S)=>path('M'+x+' '+y+'H'+X+'m-6 -5l6 5 -6 5',c)
+const svg=(h,s)=>'<svg viewBox="0 0 1440 '+h+'">'+s+'</svg>'
+const emit=(s,d)=>'<g class="emit" style="--d:'+d+'s">'+s+'</g>'
+function tok(x,y,n,c,title,d=0,fly=false){
+let s=t(x+10*n-2,y-22,title,15,D)
+return s+rep(n,i=>{let v=i===n>>1?t(x+i*20+8,y+4,'…',18,c,700):box(x+i*20,y-8,16,16,c,3)
+return fly?'<g class="patch" style="transform-box:fill-box;transform-origin:center;--dx:'+(-75-i*16)+'px;--dy:'+((i%3-1)*17)+'px;--d:'+i*.052+'s">'+v+'</g>':emit(v,d+.07*i)})}
+function cup(x,y,lift=0){
+return `<g transform="translate(${x} ${y})">`+box(0,0,72,72,'#d8e7fa',6)+box(0,47,72,25,'#bacfe7')+path('M12 10L29 16L33 26','#4a5d75',8)+path('M24 32V22H43V32',D,3)+`<g transform="translate(0 ${-lift})">`+box(22,33,26,25,'#d75552',5)+path('M47 37q18 8 0 15','#d75552',4)+'</g>'+rep(5,j=>path('M'+(j*12+12)+' 0v72M0 '+(j*12+12)+'h72',W,.9))+'</g>'}
+function waves(x,y,w,d){return rep(3,j=>path('M'+x+' '+(y+10*j)+' c'+[w*.35,-46+j*4,w*.58,28,w,-10].join(' '),G,2.5,d+.1*j))}
+function tensor(x,y,c,n=5){return rep(n,k=>box(x+10*k,y,7,34,c,1)+rep(3,j=>box(x+10*k,y+8*j+6,7,1,W,0)))}
+const models=['π₀','π₀.₅','π₀-FAST','Ora']
+const title=(i,y,open)=>left(12,y,models[i],28)+ '<g class="hint">'+left(12,y+30,open?'− Collapse':'+ Expand',14,B)+'</g>'
+const up=(x,y,Y,c=S)=>path('M'+x+' '+y+'V'+Y+'m-5 6 5 -6 5 6',c)
+const block=(x,y,w,name,c=F)=>box(x,y-28,w,56,c,10)+t(x+w/2,y+6,name,18,D,600)
+const C='#b14b78',num=(x,y,s,c=S)=>'<g class="num" style="paint-order:stroke;stroke:white;stroke-width:5px;stroke-linejoin:round">'+s.split(' · ').map((v,k,l)=>t(x+(k-(l.length-1)/2)*112,y,v,l.length>1?13:15,c,600)).join('')+'</g>'
+function name(i,y){return left(12,y,models[i],27)}
+function strip(x,y,n,c,d=0){return rep(n,k=>emit(k===n>>1?t(x+k*18+7,y+4,'…',18,c,700):box(x+k*18,y-7,14,14,c,3),d+(c===G&&y<100?.13*k:0)))}
+function vector(x,y){return box(x+40,y-7,14,14,S,3)}
+function patch(x,y,X,Y){
+return cup(x,y)+rep(36,k=>{let u=k%6,v=k/6|0,tx=X+Math.floor(k/6)*18+(k>=18?18:0),ty=Y-6
+return '<g class="tile" style="--delay:'+(.018*k)+'s;--x:'+(x+u*12-tx)+'px;--y:'+(y+v*12-ty)+'px">'+box(tx,ty,12,12,B,2)+'</g>'})}
+const ring=d=>'<path class="cycle" d="'+d+'" fill="none" stroke="'+G+'" stroke-width="2.2"/>'
+function curve(x,y,w,n=11,d=2,noisy=false){
+let s=''
+for(let j=0;j<3;j++){
+let pts=Array.from({length:121},(_,k)=>[x+w*k/120,y+(j-1)*13+10*Math.sin(k*.054+j*.57)+(noisy?5*Math.sin(k*1.5+j):0)])
+s+=path('M'+pts.map(q=>q.join(' ')).join('L'),G,1.7,d)
+s+=rep(n,k=>{let [X,Y]=pts[Math.round(120*k/(n-1))];return emit('<circle cx="'+X+'" cy="'+Y+'" r="3.25" fill="'+G+'" stroke="white" stroke-width=".85"/>',d)})
+}return s}
+function inputs(i,Y,large){
+const st=i===1||i===2,x=large?171:139,mid=x+190,im=x+73,rx=x+348
+let s=box(x,Y-22,st?422:285,44,F,11)+strip(x+12,Y,7,B,.95)+strip(mid-43,Y,5,P,.65)+t(im,Y-34,large?'Image tokens':'Image patches',15,D)+t(mid,Y-34,'Text instruction',15,D)
+s+='<g transform="translate('+(im-27)+' '+(Y+32)+') scale(.75)">'+patch(0,0,-32,-43)+'</g>'+t(mid,Y+63,'“Pick up the red cup”',14,P)
+if(st)s+=strip(rx-43,Y,5,S,.7)+t(rx,Y-34,'Robot state',15,D)+t(rx,Y+63,'Embodiment-dependent',14,S)
+if(large&&i!==3)s+=num(im,Y+108,'256 tokens per view',B)+num(mid,Y+93,['48 prompt slots','200 prompt slots','250 training slots'][i],P)
+return s}
+const K='#111',A=d=>path(d,K,1.7),right=(x,X,y)=>A('M'+x+' '+y+'H'+X+'m-7 -5 7 5 -7 5'),rise=(x,y,Y)=>A('M'+x+' '+y+'V'+Y+'m-5 7 5 -7 5 7')
+function mod(x,y,w,h,label,fixed=false,green=false){
+if(label==='Transformer')return '<g class="core">'+box(x,y,w,h,green?'#d7efe8':'#dceafa',10)+t(x+w/2,y+h/2+6,label,18,D,600)+'</g>'
+return (fixed?'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" stroke="'+S+'" stroke-width="1.8" fill="white" stroke-dasharray="7 5"/>':box(x,y,w,h,green?'#d7efe8':'#dceafa',10))+t(x+w/2,y+h/2+6,label,18,D,600)}
+function seq(x,y,n,c,d=0){return rep(n,j=>emit(box(x+18*j,y-7,14,14,c,3),d+(y<100?.24*j:0)))}
+function simple(i){
+let f=i<2,st=i===1||i===2
+let s=name(i,74)+inputs(i,69,false)+right(st?562:450,588,69)+mod(597,41,163,56,'VLM backbone')+right(767,794,69)
+s+=i===3?seq(830,69,5,G,1.45):strip(801,69,9,f?C:G,1.4)
+s+=t(880,29,f?'Conditioning':'Action tokens',15,f?C:G,600)+right(964,989,69)+mod(997,41,186,56,f?'Action expert':i===2?'Decompression':'Action decoder',i===2,true)+right(1190,1220,69)+curve(1233,69,182,i===3?5:9,f?2.5:3.3)+t(1321,28,'Continuous action chunk',16,G,600)
+s+=t(678,120,f?'Parallel encoding':'Autoregressive decoding',14,D,600)+t(1090,120,f?'Parallel flow matching':i===2?'Fixed decoding':'Learned decoding',14,D,600)
+if(!i)s+=vector(866,145)+t(835,150,'Robot state',15)+A('M927 145H963Q971 145 971 137V69')
+if(i===3)s+=t(480,118,'History',15)+past(480,141)+A('M548 141H568V72m-5 7 5 -7 5 7')
+return svg(180,s)}
+function cache(x,y,n,d){
+return '<g class="cacheFill">'+emit(t(x-9*n-12,y-4,'K',13,C,600)+t(x-9*n-12,y+14,'V',13,C,600)+rep(n,k=>rep(2,j=>box(x+18*(k-(n-1)/2)-7,y-16+j*18,14,14,j?'#dc8ab4':C,3))),d)+'</g>'}
+function line(j,p){return 'M'+Array.from({length:121},(_,k)=>[1142+k*1.4,706+j*15+(1-p)*(3.2*Math.sin(k*2.7+j)+2*Math.cos(k*.81+j)+Math.sin(k*1.27))+p*10*Math.sin(k*.054+j*.57)]).map(q=>q.join(' ')).join('L')}
+function noise(){return '<g class="samples">'+rep(3,j=>path(line(j,0),G,1.6))+'</g><g class="packet" opacity="0">'+box(-7,-16,14,14,C,3)+box(-7,2,14,14,'#dc8ab4',3)+'</g><circle class="step" r="6" fill="'+G+'" opacity="0"/>'}
+function fast(){
+let v=mod(822,141,516,184,'',true)+t(1080,167,'FAST decompression',17,D,600)
+const a=[4,-3,2,0,0,0,0,0],colors=[B,P,G]
+let unpack=rep(8,k=>box(850+k*14,225,12,16,a[k]?colors[k]:'#dbe5ef',2))
+for(let [l,r] of [[0,1],[2,4],[5,7]])unpack+=path('M'+(851+l*14)+' 220v-6h'+((r-l)*14+10)+'v6',S,1.6)
+v+=emit(unpack,3.25)+right(970,999,232)
+let bars=path('M1010 232H1132',S,1)
+a.forEach((z,k)=>bars+=box(1013+k*15,232-Math.max(z*9,0),10,Math.abs(z*9)||2,colors[k]||S,1))
+v+=emit(bars,3.35)+right(1141,1170,232)
+let waves=''
+for(let j=0;j<3;j++)waves+=path('M'+Array.from({length:64},(_,k)=>[1184+k*2,202+30*j-3*a[j]*Math.cos(Math.PI*j*(k+.5)/64)]).map(p=>p.join(' ')).join('L'),colors[j],2)
+return v+emit(waves,3.58)+t(906,286,'Unpack BPE codes',14,D,600)+t(1071,286,'Rescale coefficients',14,D,600)+t(1247,286,'Sum cosine waves',14,D,600)+num(1080,313,'Inverse DCT per action dimension')
+}
+function past(x,y){return rep(7,k=>box(x-61+k*18,y-7,14,14,k<3?B:C,3))}
+function fastCache(){
+let s=t(399,201,'Gemma Transformer',17,D,600)+t(244,239,'KV cache',15,C,600)
+s+=A('M329 72H137V234H185m-7 -5 7 5 -7 5')
+for(let k=0;k<13;k++){
+let x=310+21*k
+s+=emit(box(x,217,14,14,C,3)+box(x,236,14,14,'#dc8ab4',3),k<7?1:1.48+(k-7)*.29)
+}
+return s+'<circle class="feedback" r="5" fill="'+G+'" opacity="0"/>'
+}
+function adaptive(){
+let v=box(843,178,474,108,'#d7efe8',10)+t(1080,201,'Transformer',17,D,600)
+v+=box(851,215,100,39,W,7)+t(901,240,'Attention',15,D,600)+box(980,215,292,39,W,7)+t(1084,240,'AdaRMSNorm',15,D,600)+A('M977 234H955m7 -5 -7 5 7 5')
+v+=rise(903,359,257)+rise(1226,359,257)+rise(996,482,257)
+v+='<g class="response">'+rep(7,j=>{let h=9+12*Math.abs(Math.sin(j));return box(1161+j*14,235-h/2,9,h,G,2)})+'</g>'
+return v+'<circle class="timepulse" r="6" opacity="0" fill="#b14b78"/><rect class="normflash" x="980" y="215" width="292" height="39" rx="7" fill="none" stroke="#b14b78" stroke-width="2" opacity="0"/>'
+}
+function armState(x,y){
+const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="white" stroke="'+S+'" stroke-width="3"/>'
+return '<g transform="translate('+x+' '+y+')">'+box(-83,0,166,97,'#f2f6fb',10)+box(-68,74,46,7,S,3)+path('M-45 73L-56 36L-9 14L38 40',S,12)+path('M-45 73L-56 36L-9 14L38 40','#b8cadc',6)+dot(-45,73)+dot(-56,36)+dot(-9,14)+dot(38,40)+path('M38 48V54M23 66V54H53V66',D,4)+path('M-51 53A18 18 0 0 0 -40 29',B,2.5)+t(-25,48,'θ',16,B,600)+path('M23 76H53M28 72L23 76L28 80M48 72L53 76L48 80',G,2)+t(38,92,'w',13,G,600)+'</g>'+t(x,y+116,'Embodiment-dependent',14,S)+num(x,y+138,'θ joint angle     w opening')
+}
+function clockFlow(x){
+return '<g transform="translate('+x+' 737)">'+box(-83,0,166,97,'#fcf1f6',10)+'<g class="flowValue">'+t(0,25,'t = 1.00',19,D,600)+'</g>'+path('M-62 49H62','#dfbdd1',5)+rep(4,k=>box(-64+k*124/3,43,4,12,C,2))+'<path class="travel" stroke="'+C+'" stroke-width="5" d="M-62 49h0"/><g class="timeMarker" transform="translate(-62 0)">'+box(-8,41,16,16,C,4)+'</g>'+t(-52,79,'Noise',13,D)+t(43,79,'Refined',13,D)+'</g>'+t(x,854,'Refinement progress',14,S)
+}
+function full(i){
+let f=i<2,ora=i===3,st=i===1||i===2
+let s=name(i,i===2?285:222,true)
+s+=box(144,141,510,184,'#f2f6fb',15)+t(399,166,ora?'Qwen3.5':'PaliGemma',18,D,600)+mod(166,178,466,108,ora?'Hybrid attention':i===2?'':'Gemma Transformer')
+if(i===2)s+=fastCache()
+if(f)s+=t(399,202,'Keys + values per layer',14,C,600)+t(399,311,'Parallel encoding',16,S,600)
+else s+=t(399,311,'Autoregressive decoding',15,D,600)
+let xs=st||ora?[231,399,567]:[310,488]
+s+=box(xs[0]-80,384,xs.at(-1)-xs[0]+160,48,F,10)+(ora?xs.map(x=>rise(x,350,331)).join(''):rise(399,350,331))
+xs.forEach((x,j)=>{
+let col=[B,P,ora?O:S][j], label=[ora?'Qwen vision encoder':'SigLIP encoder',ora?'Qwen tokenizer':'SentencePiece',ora?'Prior context':'Bin values as text'][j]
+s+=(ora&&j===2?past(x,408):strip(x-61,408,7,col,.85))+t(x,369,['Image tokens','Text tokens',ora?'Prior memory':'Robot state'][j],15,col,600)
+if(ora&&j===2)return
+s+=rise(x,463,438)+box(x-79,468,158,53,j?'#f0ebfb':'#dceafa',8)+t(x,490,label,14,D,600)+t(x,510,j?(j===2?'Text embedding':'Embedding lookup'):'Patch projection',13,D)
+if(!j)s+='<g transform="translate('+(x-22)+' 530) scale(.62)">'+cup(0,0)+'</g>'
+else if(j===2)s+=armState(x,539)+rise(x,537,525)
+else s+=t(x,555,ora?'Instruction + optional state':'“Pick up the red cup”',14,col)
+})
+if(!ora)s+=num(xs[1],603,['48 prompt slots','200 prompt slots','250 training slots'][i],P)
+s+=rise(399,134,101)+t(399,33,f?'Prefix KV cache':ora?'Current action turn':'Discrete action tokens',18,f?C:G,600)
+s+=f?cache(399,72,15,1.65):ora?seq(356,72,5,G,1.2):rep(7,k=>emit(box(338+18*k,65,14,14,G,3),1.2+k*.29))
+s+=num(544,113,f?'18 layer caches':ora?'4096 possible codes':'≤ 256 decoding steps')
+s+=A('M'+(ora?452:i===2?470:545)+' 72H726'+(ora?'V541H937V507m-5 7 5 -7 5 7':'V413'+(f?'H817m-7 -5 7 5 -7 5':'H1080V331m-5 7 5 -7 5 7')))
+s+=t(1080,33,'Continuous action chunk',18,G,600)+curve(935,74,290,ora?5:13,f?7.1:3.9)+rise(1080,135,104)
+if(f){
+s+=box(822,141,516,184,'#edf7f4',15)+t(1080,166,'Gemma action expert',18,D,600)+(i?adaptive():mod(843,178,474,108,'Transformer',false,true))+t(1080,311,'Flow matching',16,S,600)
+s+=box(825,387,i?150:512,53,'#f1f6f6',11)+(i?box(1151,387,150,53,"#f1f6f6",11):"")+cache(903,413,7,2.65)+t(903,374,'Cached context',15,C)+(i?'':rise(1080,359,331))
+const tx=i?996:1030
+const fixed=(x,y,w,l)=>'<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="42" rx="8" stroke="'+S+'" stroke-width="1.5" stroke-dasharray="5 4" fill="white"/>'+t(x,y+26,l,15,D,600)
+const linear=x=>box(x-81,632,162,42,'#d7efe8',8)+t(x,658,'Linear projection',15,D,600)
+function mlp(x,title,parts){
+let w=parts.length*79+16,v=box(x-w/2,486,w,72,'#d7efe8',10)+t(x,507,title,16,D,600)
+parts.forEach((l,k)=>{let u=x-(parts.length-1)*39.5+k*79;v+=box(u-29,517,58,29,W,5)+t(u,537,l,14,D,600);if(k)v+=right(u-47,u-32,531)})
+return v}
+if(!i){
+s+=box(1033,406,14,14,S,3)+t(1040,374,'State token',15,D)+linear(849)+A('M849 627V462H1040V445m-5 7 5 -7 5 7')+rise(849,703,679)+t(849,726,'Robot state',15,S)+armState(849,737)
+s+=mlp(1138,'Action–time MLP',['Linear','Swish','Linear'])+A('M1138 482V463H1226V446m-5 7 5 -7 5 7')
+s+=fixed(1128,576,318,'Concatenate time to each action')+rise(1138,574,560)+rise(tx,630,620)+rise(1226,630,620)
+}else{
+s+=mlp(tx,'Time MLP',['Linear','Swish','Linear','Swish'])+rise(tx,628,562)+rise(1226,628,446)
+}
+s+=linear(1226)+fixed(tx,632,174,'Sinusoidal embedding')+rise(tx,703,679)+t(tx,726,'Flow timestep',15,S)+clockFlow(tx)
+s+='<g class="status">'+t(1226,766,'Noisy action chunk',15,G)+'</g>'+noise()+rise(1226,698,679)
+s+='<g class="joint">'+strip(1165,413,7,G,.8)+'</g>'+t(1226,374,'Action embeddings',15,G)
+s+='<path class="cycle" d="M1080 135H1386V721H1318" fill="none" stroke="#111" stroke-width="1.7"/>'+A('M1325 716l-7 5 7 5')+'<g transform="translate(1410 428) rotate(-90)">'+t(0,0,'Iterative refinement',16,D,600)+'</g>'
+}else{
+if(ora){
+s+=box(822,141,516,184,'#edf7f4',15)+t(1080,163,'Learned action decoder',17,D,600)
+s+=box(847,176,466,39,'white',7)+t(1080,201,'Normalize → linear projection → restore action scale',15,D,600)
+s+=rise(1080,234,218)+box(847,238,466,65,'#d7efe8',10)+t(1080,263,'Transformer',17,D,600)+t(1080,287,'Self-attention across action features and timestep queries',14,S)
+s+='<g transform="translate(0 45)">'
+s+=box(829,353,216,105,'#f7fafa',10)+box(1115,353,216,105,'#edf7f4',10)
+s+=t(937,377,'FSQ code features',15,D,600)+t(1223,377,'Learned frame queries',15,D,600)
+s+=t(937,442,'Add position embeddings',14,S)+t(1223,442,'One per timestep',14,S)
+s+=emit(rep(5,k=>tensor(865+31*k,389,G,2)),2.57)+emit(rep(5,k=>box(1180+18*k,399,14,14,C,3)),2.57)
+s+='</g>'
+s+=A('M937 394V370H1223V394M1080 370V332m-5 7 5 -7 5 7')
+s+=box(137,584,1190,547,'#f6f8fc',18)+t(305,621,'Previous turn',20,D,600)
+s+=A('M425 647V617H969V647M567 617V438m-5 7 5 -7 5 7')
+s+=box(216,651,418,87,'#e3edfb',10)+box(760,651,418,87,'#fae6ef',10)
+s+=t(425,679,'Full-attention KV cache',17,D,600)+t(969,679,'Recurrent state',17,D,600)
+s+=t(425,711,'Keep the text turn or discard the action turn',15,S)+t(969,711,'Update fixed-size memory on either turn',15,S)
+s+=A('M425 788V780H969V788M697 780V759M425 743V759H969V743M420 750l5 -7 5 7M964 750l5 -7 5 7')
+s+=box(216,792,418,102,'#fff0d8',10)+box(760,792,418,102,'#d9f1eb',10)
+s+=t(425,817,'Text turn',17,D,600)+t(969,817,'Action turn',17,D,600)+t(697,846,'OR',15,S,600)
+s+=strip(364,844,7,O,0)+rep(5,k=>box(926+18*k,837,14,14,G,3))
+s+=t(425,878,'Generate text without an action chunk',15,D)+t(969,878,'Send the action codes to the decoder',15,D)
+s+=A('M697 961V917H425V899m-5 7 5 -7 5 7M697 917H969V899m-5 7 5 -7 5 7')
+s+=t(425,945,'Reasoning marker',15,O,600)+t(969,945,'First action code',15,G,600)
+s+=box(463,962,468,53,'#dceafa',9)+t(697,994,'Qwen generates the first token',17,D,600)+rise(697,1043,1020)
+s+=box(272,1048,850,65,W,10)
+;[[385,'Camera images',B],[588,'Optional robot state',S],[795,'Instruction',P],[1000,'Earlier memory',C]].forEach(([x,l,c])=>{s+=t(x,1071,l,15,D)+strip(x-43,1091,5,c,0)})
+s+=t(1182,598,'',12)
+}else s+=fast()
+}
+return svg(ora?1152:f?900:720,s)}
+art.innerHTML=svg(143,[[16,B,'Image patches'],[210,P,'Text instruction'],[410,S,'Robot state'],[584,C,'Conditioning'],[760,G,'Action tokens'],[939,O,'Reasoning']].map(([x,c,l])=>box(x,73,14,14,c,3)+left(x+23,86,l,16)).join('')+curve(1080,80,90,5,0)+left(1190,86,'Dots mark timesteps',16)+box(16,109,34,19,'#dceafa',4)+left(61,124,'Learned module',15)+'<rect x="243" y="109" width="34" height="19" rx="4" fill="white" stroke="#536985" stroke-dasharray="5 3"/>'+left(289,124,'No learned parameters',15))
+const nav=[...document.querySelectorAll('nav button')]
+function move(el,points,r){
+el.setAttribute('opacity',r>=0&&r<1?Math.min(1,r*10,(1-r)*10):0)
+if(r<0||r>=1)return
+let l=points.findIndex(v=>v[2]>r),[x,y,t]=points[l-1], [X,Y,T]=points[l],f=(r-t)/(T-t)
+el.setAttribute('transform','translate('+(x+(X-x)*f)+' '+(y+(Y-y)*f)+')')}
+function motion(b){
+cancelAnimationFrame(b.raf)
+const kv=b.querySelector('.packet'),dot=b.querySelector('.step')
+const fb=b.querySelector('.feedback')
+if(fb){
+fb.setAttribute('opacity',0)
+if(!b.level||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+let begin=performance.now()
+function frame(now){
+let r=((now-begin)/1000-1.2)/.29
+move(fb,[[329,72,0],[137,72,.47],[137,234,.86],[185,234,1]],r>=0&&r<6?r%1:-1)
+if(r<6)b.raf=requestAnimationFrame(frame)}
+b.raf=requestAnimationFrame(frame);return}
+if(!kv)return
+let paths=b.querySelectorAll('.samples path'),label=b.querySelector('.status text'),start=performance.now()
+let pulse=b.querySelector('.timepulse'),bars=b.querySelectorAll('.response rect'),flash=b.querySelector('.normflash')
+function tick(now){
+let u=(now-start)/1000, phase=Math.max(0,Math.min(3,(u-2.85)/1.4)),q=phase%1
+if(pulse){
+let r=Math.max(0,Math.min(3,(u-2.32)/1.4)),z=r%1
+move(pulse,[[996,482,0],[996,258,1]],r<3?z/.36:-1)
+let blend=Math.max(0,Math.min(1,(z-.36)/.28))
+flash.setAttribute('opacity',r<3?Math.sin(Math.PI*blend):0)
+bars.forEach((el,k)=>{let h=6+16*Math.abs(Math.sin(k*1.17+Math.floor(r)+blend));el.setAttribute('height',h);el.setAttribute('y',235-h/2)})
+}
+let p=(Math.floor(phase)+Math.min(1,q*2))/3
+b.querySelector('.flowValue text').textContent='t = '+(1-p).toFixed(2)
+b.querySelector('.timeMarker').setAttribute('transform','translate('+(-62+124*p)+' 0)')
+b.querySelector('.travel').setAttribute('d','M-62 49h'+(124*p))
+paths.forEach((el,j)=>el.setAttribute('d',line(j,p)))
+label.textContent=phase===0?'Noisy action chunk':phase===3?'Refined action chunk':'Refining action chunk'
+if(u<1.8)move(kv,[[399,185,0],[399,72,1]],(u-1)/.7)
+else move(kv,[[538,72,0],[726,72,.3],[726,413,.85],[833,413,1]],(u-1.8)/.95)
+move(dot,[[1080,135,0],[1386,135,.38],[1386,721,.91],[1318,721,1]],phase>0&&phase<2?(q-.43)/.56:-1)
+if(u<7.2)b.raf=requestAnimationFrame(tick)}
+tick(start)
+if(!b.level||matchMedia('(prefers-reduced-motion: reduce)').matches)cancelAnimationFrame(b.raf)}
+function replay(b){motion(b);b.classList.remove('run');void b.offsetWidth;b.classList.add('run')}
+function set(b,k){let old=b.level;b.level=k;b.classList.toggle('on',k>0);b.classList.toggle('detailed',k===2);b.setAttribute('aria-expanded',k>0);b.querySelectorAll('svg').forEach((a,n)=>a.setAttribute('aria-hidden',n!==Number(k>0)));b.querySelectorAll('.hint text').forEach(el=>el.textContent=['＋ Expand','＋ Details','− Overview'][k]);replay(b)}
+function metrics(i){
+let o=i===3,f=i<2
+let data=[
+[o?'Qwen3.5 base':'PaliGemma',o?'9 billion parameters':'3 billion parameters',o?'Embedding dimension 4,096':'Embedding dimension 2,048',o?'32 layers with 16 full heads':'18 layers with 8 heads'],
+o?['Action decoder','Hidden dimension 512','4 layers','8 attention heads']:f?['Action expert','300 million parameters','Hidden dimension 1,024','18 layers with 8 heads']:['FAST decoder','No learned parameters','Inverse cosine transform','Applied per action channel'],
+o?['ABC camera inputs','Height × width in pixels','1 view at 450 × 600','2 views at 240 × 320']:['Vision input','224 × 224 pixels per view','256 tokens per view','After image resizing'],
+['Action chunk',o?'5 timesteps':f?'50 timesteps':'32 timesteps',o?'20 values per timestep':'32 values per timestep',o?'≈167 ms of motion':'Padded to model width'],
+o?['Control rate','30 Hz','One action every 33 ms','6 chunks/s at full playback']:i===1?['Control rate','50 Hz','Mobile manipulation','One action every 20 ms']:i===2?['Control rate','20 Hz for table bussing','50 Hz for shirt folding','Task examples']:['Control rate','20 Hz on UR5e and Franka','50 Hz on other test robots','Reported deployments']]
+return '<div class="metrics">'+data.map(([h,...v])=>'<div><strong>'+h+'</strong>'+v.map(x=>'<span>'+x+'</span>').join('')+'</div>').join('')+'</div>'}
+const rows=[0,2,1,3].map(i=>{let b=document.createElement('section');b.className=i===3?'row ora':i<2?'row flow':'row';b.setAttribute('aria-label',models[i]+'');b.innerHTML=metrics(i)+'<div class="frame">'+simple(i)+full(i)+'</div>';art.append(b);return b})
+function sync(){nav.slice(0,3).forEach((b,k)=>b.setAttribute('aria-pressed',rows.every(r=>r.level===k)))}
+nav.forEach((b,k)=>b.onclick=()=>{rows.forEach(r=>k===3?replay(r):set(r,k));sync()})
+const tip=document.querySelector('.tip')
+let opener
+function closeTip(){tip.hidden=true}
+document.addEventListener('click',closeTip)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tip.hidden){closeTip();opener.focus({preventScroll:true})}})
+window.addEventListener('scroll',closeTip,true)
+window.addEventListener('resize',closeTip)
+rows.forEach((row,j)=>{
+let i=[0,2,1,3][j],svg=row.querySelectorAll('svg')[1],spec=[...row.querySelectorAll('.metrics div')].map(v=>v.innerHTML)
+function hit(x,y,w,h,label,contents){
+let el=document.createElementNS('http://www.w3.org/2000/svg','rect')
+for(let [k,v] of Object.entries({x,y,width:w,height:h,rx:10,role:'button',tabindex:0,'aria-label':label,class:'inspect'}))el.setAttribute(k,v)
+svg.append(el)
+el.onclick=e=>{e.stopPropagation();if(!tip.hidden&&opener===el){closeTip();return}
+opener=el;tip.innerHTML='<button aria-label="Close">×</button>'+contents;tip.hidden=false
+let r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight
+tip.style.left=Math.max(6,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px'
+tip.style.top=Math.max(6,Math.min(innerHeight-h-6,r.bottom+h<innerHeight?r.bottom+6:r.top-h-6))+'px'
+tip.querySelector('button').focus({preventScroll:true})}
+el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
+}
+hit(144,141,510,184,'Backbone specifications',spec[0])
+hit(822,141,516,184,'Decoder specifications',spec[1])
+hit((i?231:310)-79,468,158,53,'Camera sizes',spec[2]+(i===3?'Other sizes depend on the server token budget.':''))
+hit(892,10,393,109,'Action timing',spec[3]+spec[4])
+hit(245,8,403,115,'Output representation',i<2?'<strong>Prefix KV cache</strong>18 layer caches reused across refinement steps.':i===2?'<strong>FAST</strong>Up to 256 decoding steps.': '<strong>Action codes</strong>5 codes per chunk with 4,096 choices per slot.')
+if(i===3){
+hit(216,651,418,87,'Cache retention','<strong>Full attention</strong>Text turns retain their keys and values. The current action turn is evicted after decoding. Earlier retained turns stay available.')
+hit(760,651,418,87,'Recurrent memory','<strong>Recurrent memory</strong>Recurrent layers update a fixed-size state as tokens arrive. Evicting an action turn from full attention leaves this state intact.')
+hit(463,962,468,53,'Turn selection','<strong>First token</strong>A reasoning marker selects text. A valid first action code starts a five-code chunk. A task-completion marker can also end the interaction.')
+hit(216,792,418,102,'Text turn','<strong>Text route</strong>Variable length. No action codes are required on this turn.')
+hit(760,792,418,102,'Action turn',spec[3]+spec[4])
+}
+})
+
+function focusViews(){rows.forEach(r=>r.querySelectorAll('.inspect').forEach(el=>el.setAttribute('tabindex',r.level?0:-1)))}
+nav.forEach(b=>b.addEventListener('click',focusViews))
+const codes=['pi0','pi0-fast','pi0.5','ora'],labels=['π₀','π₀-FAST','π₀.₅','Ora']
+const params=new URLSearchParams(location.search),query=document.querySelector('#find'),chips=document.querySelector('#chips')
+const selected=new Set(params.has('models')?codes.filter(c=>params.get('models').split(',').includes(c)):codes)
+const clean=s=>s.toLowerCase().replaceAll('π','pi').replaceAll('₀','0').replaceAll('₅','5').replaceAll('zero','0').replace(/[^a-z0-9]/g,'')
+function refresh(){
+ let shown=0,matches=0
+ codes.forEach((code,i)=>{
+ let match=clean(code).includes(clean(query.value)),active=selected.has(code),btn=chips.children[i]
+ btn.hidden=!match;btn.setAttribute('aria-pressed',active)
+ if(match)matches++
+ rows[i].hidden=!(active&&match)
+ if(!rows[i].hidden)shown++
+ })
+ document.querySelector('#summary').textContent=matches?shown+' of '+codes.length+' diagrams shown'+(innerWidth<1080?' · Swipe horizontally to explore':''):'No matching models. Try pi0, FAST or Ora.'
+ document.querySelector('#none').hidden=!!shown||!matches;document.querySelector('main').hidden=!shown
+ let url=new URL(location.href);url.searchParams.set('models',codes.filter(c=>selected.has(c)).join(','));url.searchParams.set('view',['overview','expanded','detailed'][rows[0].level]);if(query.value)url.searchParams.set('q',query.value);else url.searchParams.delete('q')
+ if(location.protocol.startsWith('http'))history.replaceState(null,'',url)
+ document.querySelector('nav small').textContent=rows[0].level?'Select a block for specs':'Choose Expanded to inspect individual blocks'
+}
+codes.forEach((code,i)=>{let b=document.createElement('button');b.textContent=labels[i];b.onclick=()=>{if(selected.has(code))selected.delete(code);else selected.add(code);refresh()};chips.append(b)})
+query.value=params.get('q')||'';query.oninput=refresh
+document.querySelector('#all').onclick=()=>{query.value='';codes.forEach(c=>selected.add(c));refresh()}
+document.querySelector('#clear').onclick=()=>{query.value='';selected.clear();refresh()}
+nav.slice(0,3).forEach(b=>b.addEventListener('click',refresh))
+nav[Math.max(0,['overview','expanded','detailed'].indexOf(params.get('view')||'overview'))].click()
+</script></html>
