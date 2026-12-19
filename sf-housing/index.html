@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Three San Francisco apartments with photos, prices, lease terms, and commute estimates.">
+  <title>San Francisco Housing Shortlist</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./listings.js" defer></script>
+  <script src="./sources.js" defer></script>
+
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="location">Dogpatch and Potrero Hill</p>
+        <h1>San Francisco housing</h1>
+      </div>
+      <dl class="stay-details" aria-label="Stay dates and office">
+        <div>
+          <dt>Arrival</dt>
+          <dd>February 2027 <span>(tentative)</span></dd>
+        </div>
+        <div>
+          <dt>Departure</dt>
+          <dd>August 2027 <span>(before PhD starts)</span></dd>
+        </div>
+        <div>
+          <dt>Office</dt>
+          <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=888+Tennessee+St,+San+Francisco,+CA" target="_blank" rel="noopener noreferrer">888 Tennessee St., San Francisco</a></dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="checks" aria-labelledby="checks-heading">
+      <h2 id="checks-heading">What to check</h2>
+      <ol>
+        <li>How does the building and surrounding neighborhood feel?</li>
+        <li>Which types of units are available, and is the listed rent accurate?</li>
+        <li>For The Martin, does the available unit come furnished?</li>
+      </ol>
+    </section>
+
+    <details class="safety">
+      <summary><span>Safety near each address</span><span class="safety-summary-detail">Safety scores based on reports within ¼ mile</span></summary>
+      <div class="safety-content">
+        <h2 id="incident-heading">Reported incidents nearby</h2>
+        <p>Distinct SFPD incidents within ¼ mile of each address, from Sept. 20 through Dec. 17, 2026. Dec. 17 was the latest incident date in the Dec. 18 update.</p>
+        <p>The safety score adds up each category’s report count times its displayed weight. Lower scores mean fewer weighted reports. The weights are a comparison choice for this shortlist. Use the result as a relative comparison of the reported counts.</p>
+        <div class="incident-legend">
+          <span>Lower score</span>
+          <span class="incident-ramp" aria-hidden="true"></span>
+          <span>Higher score</span>
+        </div>
+        <p>Colors use the same scale as the full housing comparison so the scores stay comparable.</p>
+        <div class="table-wrap" role="region" aria-labelledby="incident-heading" tabindex="0">
+          <table class="incident-table">
+            <thead>
+              <tr><th scope="col">Address</th><th scope="col" data-incident-weight="5">Assault</th><th scope="col" data-incident-weight="5">Robbery</th><th scope="col" data-incident-weight="3">Burglary</th><th scope="col" data-incident-weight="1">Larceny theft</th><th scope="col" data-incident-weight="2">Vehicle theft</th><th scope="col" class="incident-score">Safety score</th><th scope="col">Directions</th></tr>
+            </thead>
+            <tbody>
+<tr data-incident-address="206A Texas St."><th scope="row">206A Texas St.<small>206A Texas St.</small></th><td>3</td><td>0</td><td>1</td><td>15</td><td>3</td><td class="incident-score"></td><td><a href="https://www.google.com/maps/dir/?api=1&amp;origin=206A%20Texas%20St.%2C%20San%20Francisco%2C%20CA&amp;destination=888+Tennessee+St,+San+Francisco,+CA&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk route</a></td></tr>
+<tr data-incident-address="2051 3rd St."><th scope="row">The Martin<small>2051 3rd St.</small></th><td>2</td><td>1</td><td>0</td><td>8</td><td>1</td><td class="incident-score"></td><td><a href="https://www.google.com/maps/dir/?api=1&amp;origin=2051%203rd%20St.%2C%20San%20Francisco%2C%20CA&amp;destination=888+Tennessee+St,+San+Francisco,+CA&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk route</a></td></tr>
+<tr data-incident-address="1395 22nd St."><th scope="row">The Landing<small>1395 22nd St.</small></th><td>2</td><td>0</td><td>3</td><td>13</td><td>3</td><td class="incident-score"></td><td><a href="https://www.google.com/maps/dir/?api=1&amp;origin=1395%2022nd%20St.%2C%20San%20Francisco%2C%20CA&amp;destination=888+Tennessee+St,+San+Francisco,+CA&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walk route</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>SFPD moves reported locations to nearby intersections for privacy. These counts cover reported incidents in each circle. Local foot traffic and reporting patterns affect them. The circles can overlap, and one incident can appear in multiple categories.</p>
+        <div class="safety-links">
+          <a href="https://data.sf.gov/Public-Safety/Map-of-Police-Department-Incident-Reports-2018-to-/jq29-s5wp" target="_blank" rel="noopener noreferrer">DataSF incident map</a>
+          <a href="https://data.sf.gov/Public-Safety/Police-Department-Incident-Reports-2018-to-Present/wg3w-h783" target="_blank" rel="noopener noreferrer">SFPD source data</a>
+        </div>
+      </div>
+    </details>
+
+    <section aria-label="Apartment listings">
+      <div class="toolbar">
+        <div class="sorting">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="shortlist">Shortlist order</option>
+            <option value="price">Price · low to high</option>
+            <option value="price-desc">Price · high to low</option>
+            <option value="drive">Morning drive · shortest</option>
+            <option value="walk">Walk · shortest</option>
+            <option value="incidents">Safety score · low to high</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="listings"></div>
+      <noscript><p>Enable JavaScript to sort the listings and open the photo galleries.</p></noscript>
+    </section>
+
+    <footer>
+      <p>Drive times are Google Maps estimates for Tuesday, Jan. 5, 2027 at 8:30 a.m., excluding Uber pickup. Drive sorting uses the upper end of the displayed estimate.</p>
+      <p>Prices were checked in December 2026. Confirm the current monthly rent and any fees for your dates.</p>
+    </footer>
+  </main>
+
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-head">
+      <div>
+        <h2 id="gallery-title"></h2>
+        <p id="gallery-credit"></p>
+      </div>
+      <button class="close" id="close-gallery" type="button" aria-label="Close gallery">Close</button>
+    </div>
+    <figure>
+      <img id="gallery-image" alt="">
+      <figcaption id="gallery-error" hidden>Photo unavailable. See the original listing for more photos.</figcaption>
+    </figure>
+    <div class="gallery-controls">
+      <button type="button" id="previous">Previous</button>
+      <p id="photo-count" aria-live="polite"></p>
+      <button type="button" id="next">Next</button>
+    </div>
+    <div class="thumbnails" id="thumbnails" aria-label="Choose a photo"></div>
+  </dialog>
+</body>
+</html>
