@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="匹兹堡搬家转卖，出售二手家具、灯具和日用品。北奥克兰自取。" data-en-content="Shop Ray’s Pittsburgh moving sale for secondhand furniture, lighting and household items. Pickup in North Oakland.">
+  <meta name="theme-color" content="#f8f6ef">
+  <title data-en="Pittsburgh Moving Sale">匹兹堡搬家转卖</title>
+  <link rel="stylesheet" href="sale.css">
+  <script defer src="language.js"></script>
+  <script src="items.js" defer></script>
+  <script src="market.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="./"><span data-en="Ray’s moving sale">Ray 的搬家转卖</span></a>
+      <nav aria-label="搬家转卖" data-en-label="Moving sale">
+        <a href="#items"><span data-en="Browse items">查看物品</span></a>
+        <a href="#pickup"><span data-en="Pickup">自取方式</span></a>
+        <button type="button" id="language-toggle" class="language-toggle" lang="en" aria-label="Switch to English">English</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="location"><span class="pin" aria-hidden="true"></span> <span data-en="North Oakland · Pittsburgh">匹兹堡 · 北奥克兰</span></p>
+        <h1 id="page-title"><span data-en="Pittsburgh">匹兹堡</span><br><em><span data-en="Moving Sale">搬家转卖</span></em></h1>
+        <p class="hero-copy"><span data-en="Secondhand furniture and household items. See the photos, compare prices, and message me on WeChat to arrange pickup.">搬家出二手家具和日用品。可以看实物照片、比较价格，感兴趣就微信联系我约自取。</span></p>
+        <a class="button button-dark" href="#items"><span data-en="Browse the sale">查看在售物品</span></a>
+      </div>
+      <div class="hero-collection" aria-label="部分在售物品" data-en-label="Items in the sale">
+        <img src="assets/item-1686.webp" alt="木质摇摆跪姿椅" data-en-alt="Wood rocking kneeling chair" fetchpriority="high">
+        <img src="assets/item-1688.webp" alt="灰色网面办公椅" data-en-alt="Gray mesh office chair">
+        <img src="assets/item-1687.webp" alt="不锈钢 Instant Pot 多功能电压力锅" data-en-alt="Stainless Instant Pot">
+      </div>
+    </section>
+
+    <section class="catalog" id="items" aria-labelledby="items-title">
+      <div class="section-lead">
+        <h2 id="items-title"><span data-en="Shop the sale">在售物品</span></h2>
+        <p class="catalog-note"><span data-en="Savings are based on the linked retail listings.">优惠幅度按链接中的同类新品价格计算。</span></p>
+      </div>
+      <div class="catalog-controls">
+        <div class="filters" id="category-filters" role="group" aria-label="物品分类" data-en-label="Item categories"></div>
+        <span id="item-count" role="status"></span>
+      </div>
+      <div class="listing-grid" id="listing-grid"></div>
+      <p class="empty" id="empty-state" hidden><span data-en="No items in this category.">这一类暂无物品。</span></p>
+      <noscript><p class="empty"><span data-en="Enable JavaScript to see the items.">请启用 JavaScript 查看物品。</span></p></noscript>
+    </section>
+
+    <section id="pickup" class="pickup" aria-labelledby="pickup-title">
+      <div>
+        <p class="section-label"><span data-en="Pickup by arrangement">请提前预约</span></p>
+        <h2 id="pickup-title"><span data-en="Pick up in North Oakland">北奥克兰自取</span></h2>
+      </div>
+      <div class="pickup-body">
+        <p><span data-en="Reply to the WeChat post where you found this sale, or add Ray from that group. Mention the item you want and a few times you can pick it up before February 22, 2027.">可以在原来的微信群消息下回复，或在群里加我微信。请告诉我你想要哪件，以及 2027 年 2 月 22 日前哪几个时间方便自取。</span></p>
+        <p><span data-en="I’ll confirm availability and share the pickup details on WeChat.">我会在微信上确认物品是否还在，并发自取信息。</span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="container site-footer">
+    <span><span data-en="North Oakland · Pittsburgh, PA">宾夕法尼亚州匹兹堡 · 北奥克兰</span></span>
+  </footer>
+
+  <dialog id="item-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <button id="close-dialog" class="dialog-close" type="button" aria-label="关闭物品详情" data-en-label="Close item details" autofocus>&times;</button>
+      <div class="gallery"><img id="detail-image" alt=""></div>
+      <div class="detail-copy">
+        <p class="status" id="detail-status"></p>
+        <h2 id="detail-title"></h2>
+        <p class="detail-price" id="detail-price"></p>
+        <p id="detail-description"></p>
+        <div class="comparison"><p id="detail-comparison"></p><a id="detail-retailer" target="_blank" rel="noreferrer"></a></div>
+        <p class="detail-note"><span data-en="Reply to the original WeChat post to arrange pickup.">请通过原来的微信群消息联系我，约自取时间。</span></p>
+        <button class="button button-dark copy-button" id="copy-item" type="button"><span data-en="Copy a WeChat inquiry">复制微信询问</span></button>
+        <p class="detail-note" id="copy-status" role="status" hidden></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f6ee">
+  <meta name="description" content="匹兹堡北奥克兰 Royal Windsor 公寓，带家具，步行可达卡内基梅隆大学。" data-en-content="Furnished apartment at Royal Windsor in North Oakland, near Carnegie Mellon.">
+  <title data-en="Furnished North Oakland apartment | Royal Windsor">匹兹堡北奥克兰带家具公寓｜Royal Windsor</title>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="language.js"></script>
+  <script defer src="map-data.js"></script>
+  <script defer src="neighborhood.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <button type="button" id="language-toggle" class="language-toggle" lang="en" aria-label="Switch to English">English</button>
+    <p class="eyebrow"><span data-en="North Oakland · Pittsburgh">匹兹堡 · 北奥克兰</span></p>
+    <h1><span data-en="Furnished apartment">带家具公寓</span> <em><span data-en="near CMU">近 CMU</span></em></h1>
+    <p class="address"><span data-en="Royal Windsor · 222 Melwood Avenue · First floor">Royal Windsor · 222 Melwood Avenue · 一楼</span></p>
+  </header>
+
+  <section class="section tour" aria-labelledby="tour-title">
+    <h2 id="tour-title"><span data-en="Apartment walkthrough">公寓实拍</span></h2>
+    <div class="video-stage">
+      <video id="walkthrough" src="assets/tour.mp4" controls playsinline preload="metadata" aria-label="公寓实拍视频" data-en-label="Apartment video walkthrough"></video>
+    </div>
+    <div class="tour-links">
+      <div id="chapters" class="chapters" role="group" aria-label="视频章节" data-en-label="Video timestamps">
+        <button type="button" data-seek="2"><span>0:02</span> <span data-en="Living area">客厅</span></button>
+        <button type="button" data-seek="20.5"><span>0:20</span> <span data-en="Kitchen">厨房</span></button>
+        <button type="button" data-seek="44"><span>0:44</span> <span data-en="Bathroom">卫生间</span></button>
+        <button type="button" data-seek="56"><span>0:56</span> <span data-en="Bedroom">卧室</span></button>
+      </div>
+      <a id="video-download" href="assets/tour.mp4" download="apartment-walkthrough.mp4"><span data-en="Download video">下载视频</span></a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="furniture-title">
+    <h2 id="furniture-title"><span data-en="Furniture and amenities included">家具及配套</span></h2>
+    <ul class="furniture">
+      <li><span data-en="Bed">床</span></li>
+      <li><span data-en="Large wooden table and wooden chair in the living room">客厅的大木桌和木椅</span></li>
+      <li><span data-en="Large table and black desk chair in the bedroom">卧室的大桌子和黑色办公椅</span></li>
+      <li><span data-en="Refrigerator, stove and oven, and kitchen sink">冰箱、炉灶、烤箱和厨房水槽</span></li>
+      <li><span data-en="Kitchen cabinets and built-in storage">厨房橱柜和内置储物空间</span></li>
+      <li><span data-en="Private bathroom with tub and shower">独立卫生间，配有浴缸和淋浴</span></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="quiet-title">
+    <h2 id="quiet-title"><span data-en="Quiet neighborhood">安静的社区</span></h2>
+    <p class="section-copy"><span data-en="Melwood Avenue is a quiet residential block in North Oakland, a short walk from the shops and restaurants on North Craig Street.">Melwood Avenue 位于北奥克兰，是一条安静的住宅街。步行几分钟就能到 North Craig Street 上的商店和餐馆。</span></p>
+    <div class="street-grid">
+      <figure>
+        <img src="assets/melwood-avenue.webp" alt="Melwood Avenue 上树荫下的人行道和公寓楼" data-en-alt="Tree-lined sidewalk and apartment buildings on Melwood Avenue" width="900" height="1200" loading="lazy">
+        <figcaption><span data-en="Melwood Avenue">Melwood Avenue 街景</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/bayard-and-melwood.webp" alt="从高处俯瞰 Bayard Street 与 Melwood Avenue 附近的建筑" data-en-alt="View over the buildings near Bayard Street and Melwood Avenue" width="1200" height="900" loading="lazy">
+        <figcaption><span data-en="Near Bayard Street and Melwood Avenue">Bayard Street 与 Melwood Avenue 交会处附近</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="map-title">
+    <h2 id="map-title"><span data-en="Explore nearby">周边地图</span></h2>
+    <div id="map-categories" class="map-categories" role="group" aria-label="选择地图分类" data-en-label="Choose a map view">
+      <button type="button" data-category="food" aria-pressed="true" aria-controls="food-map neighborhood-map"><span data-en="Food nearby">附近餐馆</span></button>
+      <button type="button" data-category="walk" aria-pressed="false" aria-controls="walk-map neighborhood-map"><span data-en="Walk to Tepper">步行到 Tepper</span></button>
+      <button type="button" data-category="groceries" aria-pressed="false" aria-controls="groceries-map neighborhood-map"><span data-en="Groceries &amp; convenience">超市和便利店</span></button>
+    </div>
+    <div class="map-grid">
+      <div class="map-frame">
+        <div class="map-stage" id="neighborhood-map">
+          <canvas id="map-canvas" width="720" height="510" role="img" aria-label="Melwood Avenue 周边地图" data-en-label="Map of the area around Melwood Avenue"></canvas>
+          <div id="map-markers" class="map-markers"></div>
+          <span class="map-attribution"><span data-en="© OpenStreetMap contributors · ODbL 1.0">© OpenStreetMap 贡献者 · ODbL 1.0</span></span>
+        </div>
+        <p class="map-caption" id="active-place" aria-live="polite"><span data-en="Food near Melwood Avenue">Melwood Avenue 附近的餐馆</span></p>
+      </div>
+      <div id="map-details">
+        <div id="food-map" class="place-list">
+          <button type="button" data-place="Northeastern Kitchen" data-point="-79.95043,40.44958" data-address="192 N Craig St" aria-pressed="false"><strong><span data-en="Northeastern Kitchen">东北厨房</span></strong><span>192 N Craig St</span></button>
+          <button type="button" data-place="EGE Mediterranean" data-point="-79.950442,40.4495496" data-address="190 N Craig St" aria-pressed="false"><strong><span data-en="EGE Mediterranean">EGE 地中海餐厅</span></strong><span>190 N Craig St</span></button>
+          <button type="button" data-place="Butterjoint" data-point="-79.9507181,40.4500226" data-address="208 N Craig St" aria-pressed="false"><strong>Butterjoint</strong><span>208 N Craig St</span></button>
+        </div>
+        <div id="walk-map" class="walk" hidden>
+          <h3><span data-en="17 minutes via North Craig Street">经 North Craig Street，步行约 17 分钟</span></h3>
+          <p><span data-en="Take North Craig Street and Forbes Avenue for a walk along busier streets. I still see cars on the main roads when I walk home late.">这条路线沿 North Craig Street 和 Forbes Avenue 等较热闹的街道走。我晚上走回家时，主路上也还有车经过。</span></p>
+        </div>
+        <div id="groceries-map" class="place-list" hidden>
+          <button type="button" data-place="Fudi Asian Mart" data-point="-79.943466,40.4542305" data-address="5020 Centre Ave" aria-pressed="false"><strong><span data-en="Fudi Asian Mart">福宝超市</span></strong><span>5020 Centre Ave</span></button>
+          <button type="button" data-place="Kohli’s Indian Imports" data-point="-79.9485465,40.4451" data-address="319 S Craig St" aria-pressed="false"><strong><span data-en="Kohli’s Indian Imports">Kohli’s 印度食品店</span></strong><span>319 S Craig St</span></button>
+          <button type="button" data-place="7-Eleven" data-point="-79.9510415,40.4493607" data-address="195 N Craig St" aria-pressed="false"><strong><span data-en="7-Eleven">7-Eleven 便利店</span></strong><span>195 N Craig St</span></button>
+          <button type="button" data-place="CVS Pharmacy" data-point="-79.9516087,40.4517582" data-address="4610 Centre Ave" aria-pressed="false"><strong><span data-en="CVS Pharmacy">CVS 药店</span></strong><span>4610 Centre Ave</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lease" aria-labelledby="lease-title">
+    <h2 id="lease-title"><span data-en="Lease details">租约信息</span></h2>
+    <dl class="terms">
+      <div><dt><span data-en="Monthly rent">月租</span></dt><dd>$1,325</dd></div>
+      <div><dt><span data-en="Target handoff">预计交接日期</span></dt><dd><time datetime="2027-02-22"><span data-en="February 22, 2027">2027 年 2 月 22 日</span></time></dd></div>
+      <div><dt><span data-en="Current lease ends">现租约到期</span></dt><dd><time datetime="2027-07-26"><span data-en="July 26, 2027">2027 年 7 月 26 日</span></time></dd></div>
+    </dl>
+    <p><span data-en="The lease can be renewed.">租约可以续租。</span></p>
+    <p><span data-en="Message me on WeChat if you’re interested.">感兴趣的话，请微信私聊我。</span></p>
+  </section>
+</main>
+</body>
+</html>
